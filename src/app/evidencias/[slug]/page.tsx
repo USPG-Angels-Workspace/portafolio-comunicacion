@@ -9,6 +9,8 @@ import { SiteHeader } from "@/components/portfolio/site-header"
 import { evidencias, getEvidencia } from "@/content/evidencias"
 import { drivePreview } from "@/lib/schemas"
 
+export const dynamicParams = false
+
 export function generateStaticParams() {
   return evidencias.map((e) => ({ slug: e.slug }))
 }
