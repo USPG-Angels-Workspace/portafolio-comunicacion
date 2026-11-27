@@ -19,7 +19,9 @@ export const evidenciaSchema = z.object({
   semana: z.number().int().min(1).max(20),
   titulo: z.string().min(1),
   actividad: z.string().min(1),
-  portada: z.string().startsWith("/"),
+  /** Imagen de mi propia entrega (página del PDF). */
+  imagen: z.string().startsWith("/entregas/"),
+  /** Fotograma de mi video, si la evidencia tiene video. */
   poster: z.string().startsWith("/").optional(),
   habilidad: z.string().min(1),
   hice: z.array(z.string().min(1)).min(1),
@@ -43,10 +45,14 @@ export const aspectoSchema = z.object({
   evidencia: z.string().min(1),
 })
 
-export const semanaSchema = z.object({
+/** Un trabajo que entregué en el curso (solo material hecho por mí). */
+export const entregaSchema = z.object({
   semana: z.number().int().min(1).max(20),
-  tema: z.string().min(1),
-  portada: z.string().startsWith("/"),
+  titulo: z.string().min(1),
+  descripcion: z.string().min(1),
+  imagen: z.string().startsWith("/entregas/img/"),
+  archivo: z.string().startsWith("/entregas/"),
+  evidencia: z.number().int().min(1).max(6).optional(),
 })
 
 export const reflexionSchema = z.object({
@@ -58,7 +64,7 @@ export type Recurso = z.infer<typeof recursoSchema>
 export type Evidencia = z.infer<typeof evidenciaSchema>
 export type DiagnosticoItem = z.infer<typeof diagnosticoItemSchema>
 export type Aspecto = z.infer<typeof aspectoSchema>
-export type Semana = z.infer<typeof semanaSchema>
+export type Entrega = z.infer<typeof entregaSchema>
 export type Reflexion = z.infer<typeof reflexionSchema>
 
 /** Convierte un enlace /view de Drive en el reproductor incrustable /preview. */

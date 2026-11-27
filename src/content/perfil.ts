@@ -3,11 +3,11 @@ import {
   aspectoSchema,
   diagnosticoItemSchema,
   reflexionSchema,
-  semanaSchema,
+  entregaSchema,
   type Aspecto,
   type DiagnosticoItem,
   type Reflexion,
-  type Semana,
+  type Entrega,
 } from "@/lib/schemas"
 
 export const perfil = z
@@ -114,22 +114,22 @@ export const reflexion = reflexionSchema.array().length(4).parse(reflexionData)
 export const proximaExposicion =
   "En mi próxima exposición voy a cuidar mi pronunciación y evitar acortar palabras, como decir «tonces» en lugar de «entonces»."
 
-const semanasData: Semana[] = ([
-  { semana: 1, tema: "Introducción al curso" },
-  { semana: 2, tema: "Elementos de la comunicación oral" },
-  { semana: 3, tema: "Discurso oral académico" },
-  { semana: 4, tema: "Tipos de discursos orales" },
-  { semana: 5, tema: "Discurso expositivo" },
-  { semana: 6, tema: "Evaluación Parcial I" },
-  { semana: 7, tema: "Discurso argumentativo y político" },
-  { semana: 8, tema: "Diálogo, tertulia, entrevista y debate" },
-  { semana: 9, tema: "Planificación del discurso oral" },
-  { semana: 10, tema: "Técnicas de apoyo visual y audiovisual" },
-  { semana: 11, tema: "Vicios del lenguaje oral y muletillas" },
-  { semana: 12, tema: "Comunicación persuasiva y manejo de objeciones" },
-  { semana: 13, tema: "Evaluación Parcial II" },
-  { semana: 14, tema: "Evaluación crítica del discurso argumentativo" },
-  { semana: 15, tema: "Técnicas para hablar en público" },
-  { semana: 16, tema: "Discurso académico y científico" },
-] as Omit<Semana, "portada">[]).map((s) => ({ ...s, portada: `/portadas/s${String(s.semana).padStart(2, "0")}.webp` }))
-export const semanas = semanaSchema.array().parse(semanasData)
+const entregasData: Entrega[] = [
+  { semana: 1, titulo: "Análisis de «Zombies en las aulas»", descripcion: "Hallazgos sobre comunicación efectiva en la charla de Juli Garbulsky.", imagen: "/entregas/img/s01-analisis-charla.webp", archivo: "/entregas/s01-analisis-charla.pdf" },
+  { semana: 2, titulo: "Los seis elementos de la comunicación", descripcion: "Reflexión escrita sobre una situación real de mi trabajo programando.", imagen: "/entregas/img/s02-elementos-comunicacion.webp", archivo: "/entregas/s02-elementos-comunicacion.pdf" },
+  { semana: 3, titulo: "Esquema IDEA del discurso académico", descripcion: "El impacto del desarrollo de software en la vida cotidiana.", imagen: "/entregas/img/s03-esquema-idea.webp", archivo: "/entregas/s03-esquema-idea.pdf", evidencia: 1 },
+  { semana: 3, titulo: "Guía de observación y análisis", descripcion: "Radiografía con el método IDEA de la charla de Jason Calderón.", imagen: "/entregas/img/s03-guia-observacion.webp", archivo: "/entregas/s03-guia-observacion.pdf" },
+  { semana: 4, titulo: "Caso práctico profesional", descripcion: "Adaptar un mismo tema a tres audiencias distintas.", imagen: "/entregas/img/s04-caso-practico.webp", archivo: "/entregas/s04-caso-practico.pdf" },
+  { semana: 4, titulo: "Cazadores de discursos: plural", descripcion: "Una reunión de equipo en mi trabajo como discurso plural.", imagen: "/entregas/img/s04-discurso-plural.webp", archivo: "/entregas/s04-discurso-plural.pdf" },
+  { semana: 4, titulo: "Cazadores de discursos: singular", descripcion: "Un video de divulgación de viajes como discurso singular.", imagen: "/entregas/img/s04-discurso-singular.webp", archivo: "/entregas/s04-discurso-singular.pdf" },
+  { semana: 5, titulo: "Mapa del discurso expositivo", descripcion: "¿Qué es una base de datos y para qué sirve en una aplicación?", imagen: "/entregas/img/s05-mapa-expositivo.webp", archivo: "/entregas/s05-mapa-expositivo.pdf" },
+  { semana: 6, titulo: "Planificación del microdiscurso", descripcion: "¿Qué es la computación en la nube y para qué sirve?", imagen: "/entregas/img/s06-planificacion-nube.webp", archivo: "/entregas/s06-planificacion-nube.pdf", evidencia: 2 },
+  { semana: 7, titulo: "Radiografía de un argumento", descripcion: "¿Debe declararse el uso de IA en los trabajos universitarios?", imagen: "/entregas/img/s07-mapa-argumentativo.webp", archivo: "/entregas/s07-mapa-argumentativo.pdf", evidencia: 3 },
+  { semana: 7, titulo: "Mini investigación", descripcion: "La importancia de las pruebas de seguridad en el desarrollo de software.", imagen: "/entregas/img/s07-mini-investigacion.webp", archivo: "/entregas/s07-mini-investigacion.pdf" },
+  { semana: 7, titulo: "Mapa de argumento", descripcion: "Tesis, razón, evidencia, contraargumento, respuesta y cierre.", imagen: "/entregas/img/s07-mapa-de-argumento.webp", archivo: "/entregas/img/s07-mapa-de-argumento.webp" },
+  { semana: 8, titulo: "Guion de entrevista", descripcion: "Preguntas abiertas y repreguntas para entrevistar a una diseñadora gráfica.", imagen: "/entregas/img/s08-guion-entrevista.webp", archivo: "/entregas/s08-guion-entrevista.pdf" },
+  { semana: 9, titulo: "Mi plan de seguridad al hablar", descripcion: "Mapa 1–3–1 y estrategias para controlar los nervios.", imagen: "/entregas/img/s09-plan-seguridad.webp", archivo: "/entregas/s09-plan-seguridad.pdf", evidencia: 4 },
+  { semana: 11, titulo: "Video con misión: mira para detectar", descripcion: "Vicios del lenguaje oral: «vistes», «habemos» y el dequeísmo.", imagen: "/entregas/img/s11-video-con-mision.webp", archivo: "/entregas/s11-video-con-mision.pdf" },
+  { semana: 13, titulo: "Micropitch: persuade, escucha y responde", descripcion: "Propuesta de pausas breves y respuesta a objeciones.", imagen: "/entregas/img/s13-micropitch.webp", archivo: "/entregas/s13-micropitch.pdf", evidencia: 5 },
+]
+export const entregas = entregaSchema.array().parse(entregasData)

@@ -7,7 +7,7 @@ const data: Evidencia[] = [
     semana: 3,
     titulo: "Mi primer discurso grabado",
     actividad: "Actividad de consolidación · Parte II",
-    portada: "/portadas/s03.webp",
+    imagen: "/entregas/img/s03-esquema-idea.webp",
     poster: "/posters/s03.webp",
     habilidad: "Estructura",
     hice: [
@@ -30,7 +30,7 @@ const data: Evidencia[] = [
     semana: 6,
     titulo: "Explicar la nube a alguien que no es técnico",
     actividad: "Evaluación Parcial I",
-    portada: "/portadas/s06.webp",
+    imagen: "/entregas/img/s06-planificacion-nube.webp",
     poster: "/posters/s06.webp",
     habilidad: "Claridad",
     hice: [
@@ -53,7 +53,7 @@ const data: Evidencia[] = [
     semana: 7,
     titulo: "De opinar a argumentar",
     actividad: "Radiografía de un argumento · Convénceme en 75 segundos",
-    portada: "/portadas/s07.webp",
+    imagen: "/entregas/img/s07-mapa-argumentativo.webp",
     poster: "/posters/s07.webp",
     habilidad: "Argumentación",
     hice: [
@@ -76,7 +76,7 @@ const data: Evidencia[] = [
     semana: 9,
     titulo: "Prepararme para hablar con seguridad",
     actividad: "Tarea 9.1 · Mi plan de seguridad al hablar",
-    portada: "/portadas/s09.webp",
+    imagen: "/entregas/img/s09-plan-seguridad.webp",
     habilidad: "Seguridad",
     hice: [
       "En la Semana 9 preparé un plan para hablar sobre la ciberseguridad como responsabilidad del profesional de sistemas. En lugar de escribir todo el discurso, usé un mapa 1–3–1: una idea central, tres puntos de apoyo y un cierre. Además anoté estrategias concretas para controlar los nervios: hacer una pausa después de cada idea, repartir la mirada, mantener los pies estables y tener un plan por si me quedaba en blanco.",
@@ -97,7 +97,7 @@ const data: Evidencia[] = [
     semana: 13,
     titulo: "Persuadir y responder objeciones",
     actividad: "Evaluación Parcial II · Persuade, escucha y responde",
-    portada: "/portadas/s13.webp",
+    imagen: "/entregas/img/s13-micropitch.webp",
     poster: "/posters/s13.webp",
     habilidad: "Persuasión",
     hice: [
