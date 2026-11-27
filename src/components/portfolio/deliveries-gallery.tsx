@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Image from "next/image"
-import { ExternalLink, FileText, Image as ImageIcon, Play, Presentation } from "lucide-react"
+import { AudioLines, ExternalLink, FileText, Image as ImageIcon, Play, Presentation } from "lucide-react"
 import { AnimatePresence, motion } from "motion/react"
 import {
   Carousel,
@@ -27,17 +27,18 @@ import { SectionHeading } from "./section-heading"
 const FILTROS = [
   { id: "todo", label: "Todo" },
   { id: "pdf", label: "Documentos" },
-  { id: "video", label: "Videos" },
+  { id: "video", label: "Videos y audio" },
   { id: "presentacion", label: "Presentación" },
 ] as const
 type Filtro = (typeof FILTROS)[number]["id"]
 
-const ICONO = { pdf: FileText, imagen: ImageIcon, video: Play, presentacion: Presentation }
-const ETIQUETA = { pdf: "PDF", imagen: "Imagen", video: "Video", presentacion: "Canva" }
+const ICONO = { pdf: FileText, imagen: ImageIcon, video: Play, audio: AudioLines, presentacion: Presentation }
+const ETIQUETA = { pdf: "PDF", imagen: "Imagen", video: "Video", audio: "Audio", presentacion: "Canva" }
 
 function coincide(e: Entrega, f: Filtro) {
   if (f === "todo") return true
   if (f === "pdf") return e.tipo === "pdf" || e.tipo === "imagen"
+  if (f === "video") return e.tipo === "video" || e.tipo === "audio"
   return e.tipo === f
 }
 
@@ -107,7 +108,7 @@ export function DeliveriesGallery() {
 
 function Tarjeta({ entrega: e, rotate }: { entrega: Entrega; rotate: number }) {
   const Icono = ICONO[e.tipo]
-  const apaisado = e.tipo === "video" || e.tipo === "presentacion"
+  const apaisado = e.tipo === "video" || e.tipo === "presentacion" || e.tipo === "audio"
   return (
     <Dialog>
       <DialogTrigger
@@ -126,7 +127,7 @@ function Tarjeta({ entrega: e, rotate }: { entrega: Entrega; rotate: number }) {
                 <Image src={e.imagen} alt={`Vista previa: ${e.titulo}`} fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" />
               </div>
               <div className="mb-auto px-3 pt-3 font-hand text-lg leading-tight text-paper/80">
-                {e.tipo === "video" ? "▶ reproducir" : "6 diapositivas →"}
+                {e.tipo === "video" ? "▶ reproducir" : e.tipo === "audio" ? "♪ escuchar" : "6 diapositivas →"}
               </div>
             </div>
           ) : (
@@ -201,6 +202,20 @@ function Visor({ entrega: e }: { entrega: Entrega }) {
             loading="lazy"
             className="size-full border-0"
           />
+        </div>
+      )
+    case "audio":
+      return (
+        <div className="grid gap-4 rounded-lg bg-paper-deep p-5 md:grid-cols-[1fr_1.2fr] md:items-center">
+          <div className="relative aspect-video overflow-hidden rounded-md bg-white">
+            <Image src={e.imagen} alt={e.titulo} fill sizes="40vw" className="object-contain" />
+          </div>
+          <div>
+            <p className="rounded-md border border-mostaza/50 bg-[#f6e7c4]/60 p-3 text-sm leading-relaxed">{e.autoria}</p>
+            <audio controls preload="none" src={e.audio} className="mt-4 w-full">
+              Tu navegador no puede reproducir este audio.
+            </audio>
+          </div>
         </div>
       )
     case "presentacion":

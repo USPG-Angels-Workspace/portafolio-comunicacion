@@ -74,6 +74,17 @@ export const entregaSchema = z.discriminatedUnion("tipo", [
     evidencia: z.number().int().min(1).max(6).optional(),
   }),
   z.object({
+    tipo: z.literal("audio"),
+    semana: z.number().int().min(1).max(20),
+    titulo: z.string().min(1),
+    descripcion: z.string().min(1),
+    imagen: z.string().startsWith("/entregas/"),
+    audio: z.string().regex(/^\/entregas\/[\w-]+\.(m4a|mp3)$/),
+    /** Aclara quién o qué produjo el audio. */
+    autoria: z.string().min(1),
+    evidencia: z.number().int().min(1).max(6).optional(),
+  }),
+  z.object({
     tipo: z.literal("presentacion"),
     semana: z.number().int().min(1).max(20),
     titulo: z.string().min(1),
