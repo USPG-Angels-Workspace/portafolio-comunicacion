@@ -9,6 +9,7 @@ export function Polaroid({
   rotate = -2,
   className,
   priority,
+  objectTop,
   children,
 }: {
   src: string
@@ -17,6 +18,8 @@ export function Polaroid({
   rotate?: number
   className?: string
   priority?: boolean
+  /** Encuadra desde arriba (para páginas de documentos). */
+  objectTop?: boolean
   children?: React.ReactNode
 }) {
   return (
@@ -35,7 +38,10 @@ export function Polaroid({
           fill
           sizes="(min-width: 768px) 40vw, 90vw"
           priority={priority}
-          className="object-cover transition-transform duration-700 group-hover/polaroid:scale-[1.03]"
+          className={cn(
+            "object-cover transition-transform duration-700 group-hover/polaroid:scale-[1.03]",
+            objectTop && "object-top",
+          )}
         />
         {children}
       </div>

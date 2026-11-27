@@ -22,7 +22,8 @@ export function EvidenceCard({ evidencia: e, index }: { evidencia: Evidencia; in
 
   const foto = (
     <Polaroid
-      src={e.poster ?? e.portada}
+      src={e.poster ?? e.imagen}
+      objectTop={!e.poster}
       alt={`${e.titulo} · semana ${e.semana}`}
       caption={`semana ${e.semana} · ${e.habilidad.toLowerCase()}`}
       rotate={flip ? 2.5 : -2.5}
@@ -71,12 +72,12 @@ export function EvidenceCard({ evidencia: e, index }: { evidencia: Evidencia; in
         </span>
 
         <Tabs defaultValue="hice" className={cn("mt-6", flip && "md:items-end")}>
-          <TabsList className="h-10 rounded-full bg-paper-deep p-1">
+          <TabsList className="h-auto rounded-full bg-paper-deep p-1 group-data-horizontal/tabs:h-auto">
             {PESTANAS.map((t) => (
               <TabsTrigger
                 key={t.value}
                 value={t.value}
-                className="rounded-full px-3 text-[13px] data-active:bg-card data-active:text-terracota"
+                className="h-8 rounded-full px-3 text-[13px] data-active:bg-card data-active:text-terracota data-active:shadow-sm"
               >
                 {t.label}
               </TabsTrigger>

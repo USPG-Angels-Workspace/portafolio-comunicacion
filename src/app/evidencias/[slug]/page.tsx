@@ -72,7 +72,7 @@ export default async function EvidenciaPage({ params }: PageProps<"/evidencias/[
               </div>
             ) : (
               <div className="relative aspect-[3/2] overflow-hidden rounded-2xl border border-border">
-                <Image src={e.portada} alt={e.titulo} fill priority sizes="(min-width: 896px) 896px, 100vw" className="object-cover" />
+                <Image src={e.imagen} alt={`Página de mi entrega: ${e.titulo}`} fill priority sizes="(min-width: 896px) 896px, 100vw" className="object-cover object-top" />
               </div>
             )}
           </Reveal>

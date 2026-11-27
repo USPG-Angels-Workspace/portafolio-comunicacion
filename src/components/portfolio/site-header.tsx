@@ -12,7 +12,7 @@ export const NAV = [
   { href: "/#evidencias", label: "Evidencias" },
   { href: "/#antes-y-despues", label: "Antes y después" },
   { href: "/#reflexion", label: "Reflexión" },
-  { href: "/#semanas", label: "Semanas" },
+  { href: "/#entregas", label: "Mis entregas" },
 ]
 
 export function SiteHeader() {

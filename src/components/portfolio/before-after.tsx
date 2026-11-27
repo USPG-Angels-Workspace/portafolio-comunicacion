@@ -94,12 +94,12 @@ export function BeforeAfter() {
         <Reveal className="mt-20">
           <h3 className="mb-6 font-serif text-3xl font-medium tracking-tight md:text-4xl">Aspecto por aspecto</h3>
           <Tabs defaultValue={aspectos[0].aspecto}>
-            <TabsList className="flex h-auto w-full flex-wrap justify-start gap-1 rounded-2xl bg-paper-deep p-1.5">
+            <TabsList className="flex h-auto w-full flex-wrap justify-start gap-1 rounded-2xl bg-paper-deep p-1.5 group-data-horizontal/tabs:h-auto">
               {aspectos.map((a) => (
                 <TabsTrigger
                   key={a.aspecto}
                   value={a.aspecto}
-                  className="h-9 flex-none rounded-xl px-4 data-active:bg-card data-active:text-terracota"
+                  className="h-9 flex-none rounded-xl px-4 data-active:bg-card data-active:text-terracota data-active:shadow-sm"
                 >
                   {a.aspecto}
                 </TabsTrigger>
@@ -137,7 +137,7 @@ export function BeforeAfter() {
               const v = videoDe(e)
               return (
                 <div key={e.slug}>
-                  <Polaroid src={e.poster ?? e.portada} alt={e.titulo} caption={`${label.toLowerCase()} · semana ${e.semana}`} rotate={rot}>
+                  <Polaroid src={e.poster ?? e.imagen} objectTop={!e.poster} alt={e.titulo} caption={`${label.toLowerCase()} · semana ${e.semana}`} rotate={rot}>
                     {v && (
                       <DriveDialog
                         recurso={v}

@@ -5,7 +5,7 @@ import { SiteFooter } from "@/components/portfolio/site-footer"
 import { SiteHeader } from "@/components/portfolio/site-header"
 import { StartingPoint } from "@/components/portfolio/starting-point"
 import { Timeline } from "@/components/portfolio/timeline"
-import { WeeksGallery } from "@/components/portfolio/weeks-gallery"
+import { DeliveriesGallery } from "@/components/portfolio/deliveries-gallery"
 
 export default function Home() {
   return (
@@ -17,7 +17,7 @@ export default function Home() {
         <Timeline />
         <BeforeAfter />
         <Reflection />
-        <WeeksGallery />
+        <DeliveriesGallery />
       </main>
       <SiteFooter />
     </>
