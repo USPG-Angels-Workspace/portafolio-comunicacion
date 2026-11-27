@@ -46,14 +46,43 @@ export const aspectoSchema = z.object({
 })
 
 /** Un trabajo que entregué en el curso (solo material hecho por mí). */
-export const entregaSchema = z.object({
-  semana: z.number().int().min(1).max(20),
-  titulo: z.string().min(1),
-  descripcion: z.string().min(1),
-  imagen: z.string().startsWith("/entregas/img/"),
-  archivo: z.string().startsWith("/entregas/"),
-  evidencia: z.number().int().min(1).max(6).optional(),
-})
+export const entregaSchema = z.discriminatedUnion("tipo", [
+  z.object({
+    tipo: z.literal("pdf"),
+    semana: z.number().int().min(1).max(20),
+    titulo: z.string().min(1),
+    descripcion: z.string().min(1),
+    imagen: z.string().startsWith("/entregas/img/"),
+    archivo: z.string().regex(/^\/entregas\/[\w-]+\.pdf$/),
+    evidencia: z.number().int().min(1).max(6).optional(),
+  }),
+  z.object({
+    tipo: z.literal("imagen"),
+    semana: z.number().int().min(1).max(20),
+    titulo: z.string().min(1),
+    descripcion: z.string().min(1),
+    imagen: z.string().startsWith("/entregas/img/"),
+    evidencia: z.number().int().min(1).max(6).optional(),
+  }),
+  z.object({
+    tipo: z.literal("video"),
+    semana: z.number().int().min(1).max(20),
+    titulo: z.string().min(1),
+    descripcion: z.string().min(1),
+    imagen: z.string().startsWith("/posters/"),
+    video: driveUrl,
+    evidencia: z.number().int().min(1).max(6).optional(),
+  }),
+  z.object({
+    tipo: z.literal("presentacion"),
+    semana: z.number().int().min(1).max(20),
+    titulo: z.string().min(1),
+    descripcion: z.string().min(1),
+    imagen: z.string().startsWith("/entregas/"),
+    diapositivas: z.array(z.string().startsWith("/entregas/")).min(1),
+    evidencia: z.number().int().min(1).max(6).optional(),
+  }),
+])
 
 export const reflexionSchema = z.object({
   titulo: z.string().min(1),
