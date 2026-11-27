@@ -103,7 +103,7 @@
   }
   html {
     @apply font-sans;
-    scroll-behavior: auto;
+    scroll-behavior: smooth;
   }
   body {
     @apply bg-background text-foreground;

@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next"
 import { Caveat, Fraunces, Geist, Geist_Mono } from "next/font/google"
 import { TooltipProvider } from "@/components/ui/tooltip"
-import { SmoothScroll } from "@/components/smooth-scroll"
 import "./globals.css"
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] })
@@ -39,7 +38,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} ${caveat.variable} h-full antialiased`}
     >
       <body className="grain min-h-full flex flex-col">
-        <SmoothScroll />
         <TooltipProvider>{children}</TooltipProvider>
       </body>
     </html>
